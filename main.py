@@ -44,14 +44,14 @@ def un(B,m,o):
  for q,v in m[1]:B[q]=v
  B[m[0][0]]=o
 def ev(B,g):
- s=0
+ s=0;t=0;n=0
  for i,p in enumerate(B):
   if p:
-   a=abs(p);r=i//4;f=(i%4)*2+r%2;v=100 if a==1 else 300
+   n+=1;a=abs(p);r=i//4;f=(i%4)*2+r%2;w=100 if a==1 else 300;v=w
    if a==1:v+=(r*14 if p>0 else (7-r)*14)+(16 if (p>0 and r==0) or (p<0 and r==7) else 0)+(8 if 3<=f<=4 and 2<=r<=5 else 0)
    elif 2<=f<=5 and 2<=r<=5:v+=8
-   s+=v if p>0 else -v
- return s*g
+   s+=v if p>0 else -v;t+=w if p>0 else -w
+ return (s+t*(24-n)//24)*g
 def srch(B,g,d,a,b,pl):
  N[0]+=1
  if N[0]>LIM:raise C
