@@ -10,7 +10,7 @@ for s in range(32):
    m=r2*4+(f2-r2%2)//2;r3=r+2*a;f3=f+2*b
    d.append((m,r3*4+(f3-r3%2)//2 if 0<=r3<8 and 0<=f3<8 else -1))
  D.append(tuple(d))
-T={};H={};K=[[]for _ in range(128)];N=[0];LIM=10000;INF=99999
+T={};H={};K=[[]for _ in range(128)];N=[0];LIM=12000;INF=99999
 class C(Exception):pass
 def cap(B,s,p,g,pa,cp):
  r=[]
@@ -24,16 +24,15 @@ def cap(B,s,p,g,pa,cp):
    B[m]=v;B[s]=p;B[l]=0
  return r
 def gen(B,g):
- c=[]
- for s,p in enumerate(B):
-  if p*g>0:c+=cap(B,s,p,g,(s,),())
- if c:return c
- m=[]
+ c=[];m=[]
  for s,p in enumerate(B):
   if p*g>0:
-   for t,l in D[s]:
-    if B[t]==0 and (abs(p)==2 or t//4-s//4==g):m.append(((s,t),()))
- return m
+   x=cap(B,s,p,g,(s,),())
+   if x:c+=x
+   else:
+    for t,l in D[s]:
+     if B[t]==0 and (abs(p)==2 or t//4-s//4==g):m.append(((s,t),()))
+ return c if c else m
 def do(B,m,g):
  o=B[m[0][0]];B[m[0][0]]=0
  for q,v in m[1]:B[q]=0
@@ -71,8 +70,11 @@ def srch(B,g,d,a,b,pl):
  for j,m in enumerate(ms):
   x=do(B,m,g)
   try:
-   v=-srch(B,-g,d-1,-b,-a,pl+1) if j==0 else -srch(B,-g,d-1,-a-1,-a,pl+1)
-   if j and a<v<b:v=-srch(B,-g,d-1,-b,-a,pl+1)
+   if j==0:v=-srch(B,-g,d-1,-b,-a,pl+1)
+   else:
+    r=2 if d>=3 and j>=3 and not m[1] else 1
+    v=-srch(B,-g,d-r,-a-1,-a,pl+1)
+    if a<v<b:v=-srch(B,-g,d-1,-b,-a,pl+1)
   except C:un(B,m,x);raise
   un(B,m,x)
   if v>a:a=v;best=m
