@@ -48,8 +48,8 @@ def ev(B,g):
  for i,p in enumerate(B):
   if p:
    a=abs(p);r=i//4;f=(i%4)*2+r%2;v=100 if a==1 else 300
-   if a==1:v+=(r*10 if p>0 else (7-r)*10)+(12 if (p>0 and r==0) or (p<0 and r==7) else 0)+(6 if 3<=f<=4 and 2<=r<=5 else 0)
-   elif 2<=f<=5 and 2<=r<=5:v+=6
+   if a==1:v+=(r*14 if p>0 else (7-r)*14)+(16 if (p>0 and r==0) or (p<0 and r==7) else 0)+(8 if 3<=f<=4 and 2<=r<=5 else 0)
+   elif 2<=f<=5 and 2<=r<=5:v+=8
    s+=v if p>0 else -v
  return s*g
 def srch(B,g,d,a,b,pl):
