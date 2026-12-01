@@ -57,7 +57,7 @@ def srch(B,g,d,a,b,pl):
  if N[0]>LIM:raise C
  ms=gen(B,g)
  if not ms:return -INF+pl
- if d<=0 and not ms[0][1]:return ev(B,g)+2*len(ms)
+ if d<=0 and not ms[0][1]:return ev(B,g)+6*len(ms)
  k=(tuple(B),g);e=T.get(k)
  if e and e[0]>=d:
   if e[2]==0:return e[1]
