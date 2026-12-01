@@ -10,7 +10,7 @@ for s in range(32):
    m=r2*4+(f2-r2%2)//2;r3=r+2*a;f3=f+2*b
    d.append((m,r3*4+(f3-r3%2)//2 if 0<=r3<8 and 0<=f3<8 else -1))
  D.append(tuple(d))
-T={};H={};K=[[]for _ in range(128)];N=[0];LIM=12000;INF=99999
+T={};H={};K=[[]for _ in range(128)];N=[0];LIM=10000;INF=99999
 class C(Exception):pass
 def cap(B,s,p,g,pa,cp):
  r=[]
@@ -48,8 +48,8 @@ def ev(B,g):
  for i,p in enumerate(B):
   if p:
    a=abs(p);r=i//4;f=(i%4)*2+r%2;v=100 if a==1 else 300
-   if a==1:v+=(r*7 if p>0 else (7-r)*7)+(6 if (p>0 and r==0) or (p<0 and r==7) else 0)+(4 if 3<=f<=4 and 2<=r<=5 else 0)
-   elif 2<=f<=5 and 2<=r<=5:v+=4
+   if a==1:v+=(r*10 if p>0 else (7-r)*10)+(12 if (p>0 and r==0) or (p<0 and r==7) else 0)+(6 if 3<=f<=4 and 2<=r<=5 else 0)
+   elif 2<=f<=5 and 2<=r<=5:v+=6
    s+=v if p>0 else -v
  return s*g
 def srch(B,g,d,a,b,pl):
@@ -72,8 +72,7 @@ def srch(B,g,d,a,b,pl):
   try:
    if j==0:v=-srch(B,-g,d-1,-b,-a,pl+1)
    else:
-    r=2 if d>=3 and j>=3 and not m[1] else 1
-    v=-srch(B,-g,d-r,-a-1,-a,pl+1)
+    v=-srch(B,-g,d-1,-a-1,-a,pl+1)
     if a<v<b:v=-srch(B,-g,d-1,-b,-a,pl+1)
   except C:un(B,m,x);raise
   un(B,m,x)
