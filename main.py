@@ -10,7 +10,7 @@ for s in range(32):
    m=r2*4+(f2-r2%2)//2;r3=r+2*a;f3=f+2*b
    d.append((m,r3*4+(f3-r3%2)//2 if 0<=r3<8 and 0<=f3<8 else -1))
  D.append(tuple(d))
-T={};N=[0];LIM=8000;INF=99999
+T={};H={};K=[[]for _ in range(128)];N=[0];LIM=10000;INF=99999
 class C(Exception):pass
 def cap(B,s,p,g,pa,cp):
  r=[]
@@ -65,16 +65,22 @@ def srch(B,g,d,a,b,pl):
   if e[2]==1:a=max(a,e[1])
   elif e[2]==2:b=min(b,e[1])
   if a>=b:return e[1]
- bm=e[3] if e else None
- ms.sort(key=lambda m:(m!=bm,-len(m[1])))
+ bm=e[3] if e else None;kl=K[pl]
+ ms.sort(key=lambda m:(m!=bm,-len(m[1]),m not in kl,-H.get(m[0][0]*32+m[0][-1],0)))
  o=a;best=ms[0]
- for m in ms:
+ for j,m in enumerate(ms):
   x=do(B,m,g)
-  try:v=-srch(B,-g,d-1,-b,-a,pl+1)
+  try:
+   v=-srch(B,-g,d-1,-b,-a,pl+1) if j==0 else -srch(B,-g,d-1,-a-1,-a,pl+1)
+   if j and a<v<b:v=-srch(B,-g,d-1,-b,-a,pl+1)
   except C:un(B,m,x);raise
   un(B,m,x)
   if v>a:a=v;best=m
-  if a>=b:break
+  if a>=b:
+   if not m[1]:
+    if m not in kl:K[pl]=[m]+kl[:1]
+    h=m[0][0]*32+m[0][-1];H[h]=H.get(h,0)+d*d
+   break
  if len(T)>200000:T.clear()
  T[k]=(d,a,1 if a>=b else 2 if a<=o else 0,best)
  return a
@@ -86,9 +92,11 @@ def root(B,g):
   N[0]=0
   try:
    a=-INF;bb=None
-   for m in ms:
+   for j,m in enumerate(ms):
     x=do(B,m,g)
-    try:v=-srch(B,-g,d-1,-INF,-a,1)
+    try:
+     v=-srch(B,-g,d-1,-INF,-a,1) if j==0 else -srch(B,-g,d-1,-a-1,-a,1)
+     if j and a<v:v=-srch(B,-g,d-1,-INF,-a,1)
     except C:un(B,m,x);raise
     un(B,m,x)
     if v>a:a=v;bb=m
